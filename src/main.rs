@@ -20,14 +20,13 @@ mod unix {
             if name.as_str().ends_with(".ipv6-literal.net") {
                 let addr = name
                     .as_str()
-                    .trim_end_matches(".ipv6-literal.net")
-                    .replace('-', ":");
+                    .trim_end_matches(".ipv6-literal.net");
 
                 // Split the address and the scope id (if any)
                 let mut parts = addr.splitn(2, 's');
 
                 let ip6addr = match parts.next() {
-                    Some(addr_part) => match addr_part.parse::<Ipv6Addr>() {
+                    Some(addr_part) => match addr_part.replace('-', ":").parse::<Ipv6Addr>() {
                         Ok(ip6addr) => ip6addr,
                         Err(err) => {
                             let err = io::Error::new(io::ErrorKind::InvalidInput, err);
